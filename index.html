@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skymax — Private Chats</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="app-private.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Skymax</div>
+    <div class="nav-right">
+      <span id="userDisplay" class="muted"></span>
+      <button id="btnSignOut" class="btn small" style="display:none">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container two-col">
+    <aside class="sidebar card" id="sidebar">
+      <section class="me card small" id="meCard">
+        <div class="avatar" id="meAvatar">U</div>
+        <div>
+          <div id="meName" style="font-weight:700"></div>
+          <div class="muted" id="meEmail"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Contacts</h3>
+        <div id="usersList" class="users-list"></div>
+      </section>
+
+      <section class="card">
+        <h3>Downloads</h3>
+        <div id="downloadsGrid" class="downloads-grid"></div>
+      </section>
+    </aside>
+
+    <section class="chat-area card" id="chatArea" style="display:none">
+      <div class="chat-header" id="chatHeader">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar" id="chatAvatar">C</div>
+          <div>
+            <div id="chatName" style="font-weight:700"></div>
+            <div class="muted" id="chatMeta"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="feed" class="feed"></div>
+
+      <div class="composer">
+        <input id="msgText" placeholder="Write a message..." />
+        <input id="msgImage" type="file" accept="image/*" />
+        <button id="btnSend" class="btn">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
